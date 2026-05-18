@@ -108,22 +108,6 @@ const pedidoController = {
             });
         }
     },
-    editarItemExistente: async (req, res) => {
-        try {
-            const { idPedido } = req.params;
-            const { itemPedidoId, quantidade } = req.body;
-
-            const pedido = new Pedido({ id: idPedido });
-            const itemPedido = new itemPedidos({ itemPedidoId, quantidade });
-            console.log("pedido", pedido, "item", itemPedido)
-            const result = await pedidoRepository.editarItemExistente(pedido, itemPedido);
-
-            return res.status(200).json(result);
-
-        } catch (error) {
-            return res.status(400).json({ error: error.message });
-        }
-    },
 
     atualizarStatus: async (req, res) => {
         try {

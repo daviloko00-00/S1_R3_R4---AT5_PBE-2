@@ -10,23 +10,25 @@ const app = express();
 // Configuração CORS correta
 app.use(
   cors({
-    origin: "*", // libera para qualquer front (ideal apenas para testes)
+    origin: "/",
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
 
-app.options("*", cors());
+app.options("/", cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-
+// Pega o caminho completo do arquivo atual (server.js)
 const __filename = fileURLToPath(import.meta.url);
+// Pega apenas a pasta onde o arquivo está localizado
 const __dirname = path.dirname(__filename);
 
-
-app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
+// Define uma rota pública para arquivos estáticos
+// Tudo dentro de src/uploads poderá ser acessado pelo navegador usando /uploads
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Rotas da API
 app.use("/", routes);

@@ -47,7 +47,7 @@ const pedidoRepository = {
         const [rows] = await connection.execute(sql);
         return rows;
     },
-
+    //select com inner join completo sobre o pedido para detalhar o pedido completo
     selecionarPorIdCompleto: async (idPedido) => {
         const sql = `
     SELECT 
